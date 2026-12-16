@@ -5,11 +5,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env'), override: true });
-console.log('DB Check:', {
-  host: process.env.TIDB_HOST,
-  user: process.env.TIDB_USER,
-  passLength: process.env.TIDB_PASSWORD ? process.env.TIDB_PASSWORD.length : 0
-});
+
 
 
 const { verifyToken, requireAdmin, JWT_SECRET } = require('./middleware/auth');
