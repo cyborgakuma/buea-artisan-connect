@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const JWT_SECRET = process.env.JWT_SECRET || 'buea_artisan_dev_secret_2026';
 
 function verifyToken(req, res, next) {
   const header = req.headers.authorization;
@@ -7,7 +8,7 @@ function verifyToken(req, res, next) {
   }
   try {
     const token = header.split(' ')[1];
-    req.user = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = jwt.verify(token, JWT_SECRET);
     next();
   } catch (err) {
     return res.status(401).json({ error: 'Invalid or expired session token' });
@@ -21,4 +22,4 @@ function requireAdmin(req, res, next) {
   next();
 }
 
-module.exports = { verifyToken, requireAdmin };
+module.exports = { verifyToken, requireAdmin, JWT_SECRET };
